@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Archive.org Popover Mover
 // @namespace    http://tampermonkey.net/
-// @version      0.2
+// @version      0.3
 // @description  Move archive.org summary popover to top-right corner and add toggle shortcut
 // @author       You
 // @match        *://archive.org/*
@@ -9,8 +9,8 @@
 // @run-at       document-start
 // ==/UserScript==
 
-(function() {
-  'use strict';
+(function () {
+  "use strict";
 
   // Configuration
   const CONFIG = {
@@ -25,7 +25,7 @@
   let popoversHidden = false;
 
   // Create style for the repositioned popover
-  const style = document.createElement('style');
+  const style = document.createElement("style");
   style.textContent = `
     /* Archive.org Popover Repositioner */
     [data-popper-placement] {
@@ -61,18 +61,18 @@
   // Function to toggle popover visibility
   function togglePopovers() {
     popoversHidden = !popoversHidden;
-    
+
     if (popoversHidden) {
-      document.documentElement.classList.add('archive-popover-hidden');
+      document.documentElement.classList.add("archive-popover-hidden");
     } else {
-      document.documentElement.classList.remove('archive-popover-hidden');
+      document.documentElement.classList.remove("archive-popover-hidden");
     }
-    
-    console.log(`Archive.org popovers ${popoversHidden ? 'hidden' : 'shown'}`);
+
+    console.log(`Archive.org popovers ${popoversHidden ? "hidden" : "shown"}`);
   }
 
   // Handle keyboard shortcut
-  document.addEventListener('keydown', (e) => {
+  document.addEventListener("keydown", (e) => {
     // Check for Alt+' (or Option+' on Mac)
     if ((e.altKey || e.metaKey) && e.key === CONFIG.toggleKey) {
       e.preventDefault();
@@ -84,16 +84,18 @@
   if (document.head) {
     document.head.appendChild(style);
   } else {
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener("DOMContentLoaded", () => {
       document.head.appendChild(style);
     });
   }
 
   // Function to remove enablehoverpane attribute from tile-dispatcher elements
   function removeHoverPanes() {
-    const tileDispatchers = document.querySelectorAll('tile-dispatcher[enablehoverpane]');
+    const tileDispatchers = document.querySelectorAll(
+      "tile-dispatcher[enablehoverpane]",
+    );
     tileDispatchers.forEach((tile) => {
-      tile.removeAttribute('enablehoverpane');
+      tile.removeAttribute("enablehoverpane");
     });
   }
 
@@ -105,14 +107,19 @@
         mutation.addedNodes.forEach((node) => {
           if (node.nodeType === Node.ELEMENT_NODE) {
             // Remove enablehoverpane from directly added tile-dispatcher
-            if (node.tagName === 'TILE-DISPATCHER' && node.hasAttribute('enablehoverpane')) {
-              node.removeAttribute('enablehoverpane');
+            if (
+              node.tagName === "TILE-DISPATCHER" &&
+              node.hasAttribute("enablehoverpane")
+            ) {
+              node.removeAttribute("enablehoverpane");
             }
             // Also check children for tile-dispatcher elements
-            const tileDispatchers = node.querySelectorAll?.('tile-dispatcher[enablehoverpane]');
+            const tileDispatchers = node.querySelectorAll?.(
+              "tile-dispatcher[enablehoverpane]",
+            );
             if (tileDispatchers && tileDispatchers.length) {
               tileDispatchers.forEach((tile) => {
-                tile.removeAttribute('enablehoverpane');
+                tile.removeAttribute("enablehoverpane");
               });
             }
           }
@@ -122,7 +129,7 @@
   });
 
   // Start observing the document for changes
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener("DOMContentLoaded", () => {
     removeHoverPanes(); // Remove any existing hover panes
     observer.observe(document.body, {
       childList: true,
@@ -139,5 +146,5 @@
     });
   }
 
-  console.log('Archive.org Popover Mover loaded. Hover panes disabled.');
+  console.log("Archive.org Popover Mover loaded. Hover panes disabled.");
 })();
