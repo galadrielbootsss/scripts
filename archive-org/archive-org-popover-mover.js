@@ -15,7 +15,7 @@
   // Configuration
   const CONFIG = {
     popoverEnabled: true,
-    toggleKey: 'p', // Alt+P
+    toggleKey: "'", // Alt+'
     topRightX: 20, // pixels from right edge
     topRightY: 20, // pixels from top edge
     popoverWidth: 350, // approximate width for positioning
@@ -73,8 +73,8 @@
 
   // Handle keyboard shortcut
   document.addEventListener('keydown', (e) => {
-    // Check for Alt+P (or Option+P on Mac)
-    if ((e.altKey || e.metaKey) && e.key.toLowerCase() === CONFIG.toggleKey) {
+    // Check for Alt+' (or Option+' on Mac)
+    if ((e.altKey || e.metaKey) && e.key === CONFIG.toggleKey) {
       e.preventDefault();
       togglePopovers();
     }
@@ -126,5 +126,5 @@
     });
   }
 
-  console.log('Archive.org Popover Mover loaded. Press Alt+P to toggle popovers.');
+  console.log('Archive.org Popover Mover loaded. Press Alt+\' to toggle popovers.');
 })();
