@@ -89,20 +89,31 @@
     });
   }
 
-  // Monitor for dynamically created popovers and ensure they stay positioned
+  // Function to remove enablehoverpane attribute from tile-dispatcher elements
+  function removeHoverPanes() {
+    const tileDispatchers = document.querySelectorAll('tile-dispatcher[enablehoverpane]');
+    tileDispatchers.forEach((tile) => {
+      tile.removeAttribute('enablehoverpane');
+    });
+  }
+
+  // Monitor for dynamically created popovers and remove enablehoverpane
   const observer = new MutationObserver((mutations) => {
     mutations.forEach((mutation) => {
-      // Check if new elements with data-popper-placement were added
+      // Check if new elements were added
       if (mutation.addedNodes.length) {
         mutation.addedNodes.forEach((node) => {
           if (node.nodeType === Node.ELEMENT_NODE) {
-            if (node.hasAttribute && node.hasAttribute('data-popper-placement')) {
-              // Popover found, it will be positioned by CSS
+            // Remove enablehoverpane from directly added tile-dispatcher
+            if (node.tagName === 'TILE-DISPATCHER' && node.hasAttribute('enablehoverpane')) {
+              node.removeAttribute('enablehoverpane');
             }
-            // Also check children
-            const popovers = node.querySelectorAll?.('[data-popper-placement]');
-            if (popovers && popovers.length) {
-              // Popovers found in children, they will be positioned by CSS
+            // Also check children for tile-dispatcher elements
+            const tileDispatchers = node.querySelectorAll?.('tile-dispatcher[enablehoverpane]');
+            if (tileDispatchers && tileDispatchers.length) {
+              tileDispatchers.forEach((tile) => {
+                tile.removeAttribute('enablehoverpane');
+              });
             }
           }
         });
@@ -112,6 +123,7 @@
 
   // Start observing the document for changes
   document.addEventListener('DOMContentLoaded', () => {
+    removeHoverPanes(); // Remove any existing hover panes
     observer.observe(document.body, {
       childList: true,
       subtree: true,
@@ -120,11 +132,12 @@
 
   // Also handle page load
   if (document.body) {
+    removeHoverPanes(); // Remove any existing hover panes
     observer.observe(document.body, {
       childList: true,
       subtree: true,
     });
   }
 
-  console.log('Archive.org Popover Mover loaded. Press Alt+\' to toggle popovers.');
+  console.log('Archive.org Popover Mover loaded. Hover panes disabled.');
 })();
