@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Archive.org Popover Mover
 // @namespace    http://tampermonkey.net/
-// @version      0.1
+// @version      0.2
 // @description  Move archive.org summary popover to top-right corner and add toggle shortcut
 // @author       You
 // @match        *://archive.org/*
