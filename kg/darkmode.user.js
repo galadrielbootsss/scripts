@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dark Mode for @default.css
 // @namespace    http://tampermonkey.net/
-// @version      1.0
+// @version      1.1
 // @description  Apply dark mode to @default.css stylesheet
 // @author       You
 // @match        *://*/*
@@ -9,11 +9,11 @@
 // @run-at       document-start
 // ==/UserScript==
 
-(function() {
-    'use strict';
+(function () {
+  "use strict";
 
-    // Dark mode color scheme
-    const darkModeCSS = `
+  // Dark mode color scheme
+  const darkModeCSS = `
         /* Dark Mode - Overrides for @default.css */
         
         body {
@@ -384,7 +384,6 @@
         }
     `;
 
-    // Inject the dark mode styles
-    GM_addStyle(darkModeCSS);
-
+  // Inject the dark mode styles
+  GM_addStyle(darkModeCSS);
 })();
