@@ -322,6 +322,47 @@
             border-color: #444444 !important;
         }
 
+        /* Sidebar styling - allgenres div */
+        div#allgenres {
+            background-color: #1f1f1f !important;
+            color: #e0e0e0 !important;
+        }
+
+        div#allgenres table {
+            background-color: #252525 !important;
+        }
+
+        div#allgenres tbody tr {
+            background-color: #252525 !important;
+        }
+
+        div#allgenres tbody tr[style*="background-color:#fff"] {
+            background-color: #2a2a2a !important;
+        }
+
+        div#allgenres td {
+            background-color: #252525 !important;
+            color: #e0e0e0 !important;
+            border-color: #444444 !important;
+        }
+
+        div#allgenres a:link,
+        div#allgenres a:visited {
+            color: #64b5f6 !important;
+        }
+
+        div#allgenres a:hover {
+            color: #81c3f7 !important;
+        }
+
+        div#allgenres b {
+            color: #e0e0e0 !important;
+        }
+
+        div#allgenres b[style*="color: purple"] {
+            color: #bb86fc !important;
+        }
+
         /* Additional dark mode adjustments */
         body, html {
             background-color: #1a1a1a !important;
