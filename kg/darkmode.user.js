@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dark Mode for @default.css
 // @namespace    http://tampermonkey.net/
-// @version      1.4
+// @version      1.5
 // @description  Apply dark mode to @default.css stylesheet
 // @author       You
 // @match        *://*/*
@@ -21,7 +21,7 @@
             color: #e0e0e0 !important;
         }
 
-        td {
+        table, td {
           background-color: none !important;
         }
 
