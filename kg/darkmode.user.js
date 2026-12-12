@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dark Mode for @default.css
 // @namespace    http://tampermonkey.net/
-// @version      1.6
+// @version      1.7
 // @description  Apply dark mode to @default.css stylesheet
 // @author       You
 // @match        *://*/*
@@ -17,7 +17,7 @@
         /* Dark Mode - Overrides for @default.css */
         
         body {
-            background-image: none !important;
+            background-image: transparent!important;
             background-color: #1a1a1a !important;
             color: #e0e0e0 !important;
         }
