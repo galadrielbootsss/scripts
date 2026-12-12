@@ -22,7 +22,7 @@
         }
 
         td {
-          background-color: none;
+          background-color: none !important;
         }
 
         table, .tablebg {
