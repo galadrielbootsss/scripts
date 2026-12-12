@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dark Mode for @default.css
 // @namespace    http://tampermonkey.net/
-// @version      1.3
+// @version      1.4
 // @description  Apply dark mode to @default.css stylesheet
 // @author       You
 // @match        *://*/*
